@@ -27,7 +27,20 @@ Pada sistem korban teridentifikasi berkas pengguna dan shortcut yang terdampak e
   - Pada penelusuran berkas lain di D:/ juga ditemukan shortcut berakhiran .locked seperti Hard Disk Low Level Format Tool.lnk.locked, Microsoft Edge.lnk.locked, ventoy-1.1.18-windows - Shortcut.lnk.locked, serta desktop.ini.locked.
 - **Bukti Screenshot:**
   - screenshots/artifacts-locked/Screenshot_2026-12-07_13_05_19.png
-  - screenshots/autopsy/Screenshot_2026-12-07_13_05_24.png s.d. Screenshot_2026-12-07_13_05_38.png (tanpa 13_05_28)
+  - screenshots/autopsy/Screenshot_2026-12-07_13_05_24.png
+  - screenshots/autopsy/Screenshot_2026-12-07_13_05_25.png
+  - screenshots/autopsy/Screenshot_2026-12-07_13_05_26.png
+  - screenshots/autopsy/Screenshot_2026-12-07_13_05_27.png
+  - screenshots/autopsy/Screenshot_2026-12-07_13_05_29.png
+  - screenshots/autopsy/Screenshot_2026-12-07_13_05_30.png
+  - screenshots/autopsy/Screenshot_2026-12-07_13_05_31.png
+  - screenshots/autopsy/Screenshot_2026-12-07_13_05_32.png
+  - screenshots/autopsy/Screenshot_2026-12-07_13_05_33.png
+  - screenshots/autopsy/Screenshot_2026-12-07_13_05_34.png
+  - screenshots/autopsy/Screenshot_2026-12-07_13_05_35.png
+  - screenshots/autopsy/Screenshot_2026-12-07_13_05_36.png
+  - screenshots/autopsy/Screenshot_2026-12-07_13_05_37.png
+  - screenshots/autopsy/Screenshot_2026-12-07_13_05_38.png
 
 ## 4. Analisis Reverse Engineering Statis (RedBoot.exe di Ghidra 11.0.3)
 
@@ -35,14 +48,49 @@ Pada sistem korban teridentifikasi berkas pengguna dan shortcut yang terdampak e
 - **Seksi & DOS Header:** Memuat Headers, seksi UPX0, UPX1, .rsrc, serta blok tdb (dengan peringatan conflicting data sekitar 0068d2be dst. saat pemuatan); pada IMAGE_DOS_HEADER_00400000 (00400000–00400fff) terdapat magic MZ (4d 5a), e_lfanew 110h (0x110), dan XREF[4] dari 00400144 serta rutin entry (005b2c86, 005b2c96, 005b2cab).
 - **Stub Unpacker UPX (entry di 005b2ae0–005b2cb4):** Menyimpan register via PUSHAD, menyalin data dari DAT_0055d000 (UPX1) ke DAT_00401000 (UPX0) pada LAB_005b2af0, menjalankan loop dekompresi dan penyesuaian offset (005b2c75–005b2c80), mengubah proteksi memori lewat KERNEL32.DLL::VirtualProtect (005b2c97 dan 005b2cac, flag 0x4), memuat pustaka dinamis via LoadLibraryA, lalu memulihkan register melalui POPAD (005b2caf).
 - **Bukti Screenshot:**
-  - screenshots/ghidra-and-files/Screenshot_2026-12-07_13_05_39.png s.d. Screenshot_2026-12-11_12-27-03.png (8 file sesi Ghidra & berkas; 6 file duplikat berakhiran _2.png pada tahap 3 diabaikan).
+  - screenshots/ghidra-and-files/Screenshot_2026-12-07_13_05_39.png
+  - screenshots/ghidra-and-files/Screenshot_2026-12-07_13_05_40.png
+  - screenshots/ghidra-and-files/Screenshot_2026-12-11_12-16-48.png
+  - screenshots/ghidra-and-files/Screenshot_2026-12-11_12-17-41.png
+  - screenshots/ghidra-and-files/Screenshot_2026-12-11_12-18-39.png
+  - screenshots/ghidra-and-files/Screenshot_2026-12-11_12-21-43.png
+  - screenshots/ghidra-and-files/Screenshot_2026-12-11_12-24-42.png
+  - screenshots/ghidra-and-files/Screenshot_2026-12-11_12-27-03.png
+  Catatan: 6 tangkapan layar Ghidra berakhiran _2.png yang terkirim pada tahap 3 merupakan duplikat dari sesi Ghidra di atas sehingga tidak perlu diunggah ulang agar repo tetap rapi.
 
 ## 5. Struktur Direktori Repositori
 
 ```text
 ├── README.md
 └── screenshots/
-    ├── artifacts-locked/ (1 file: 13_05_19.png)
-    ├── guymager/ (4 file: 13_05_20.jpg s.d. 13_05_23.jpg)
-    ├── autopsy/ (14 file: 13_05_24.png s.d. 13_05_38.png, tanpa 13_05_28)
-    └── ghidra-and-files/ (8 file: 13_05_39.png s.d. 12-27-03.png, tanpa _2.png)
+    ├── artifacts-locked/
+    │   └── Screenshot_2026-12-07_13_05_19.png
+    ├── guymager/
+    │   ├── Screenshot_2026-12-07_13_05_20.jpg
+    │   ├── Screenshot_2026-12-07_13_05_21.jpg
+    │   ├── Screenshot_2026-12-07_13_05_22.jpg
+    │   └── Screenshot_2026-12-07_13_05_23.jpg
+    ├── autopsy/
+    │   ├── Screenshot_2026-12-07_13_05_24.png
+    │   ├── Screenshot_2026-12-07_13_05_25.png
+    │   ├── Screenshot_2026-12-07_13_05_26.png
+    │   ├── Screenshot_2026-12-07_13_05_27.png
+    │   ├── Screenshot_2026-12-07_13_05_29.png
+    │   ├── Screenshot_2026-12-07_13_05_30.png
+    │   ├── Screenshot_2026-12-07_13_05_31.png
+    │   ├── Screenshot_2026-12-07_13_05_32.png
+    │   ├── Screenshot_2026-12-07_13_05_33.png
+    │   ├── Screenshot_2026-12-07_13_05_34.png
+    │   ├── Screenshot_2026-12-07_13_05_35.png
+    │   ├── Screenshot_2026-12-07_13_05_36.png
+    │   ├── Screenshot_2026-12-07_13_05_37.png
+    │   └── Screenshot_2026-12-07_13_05_38.png
+    └── ghidra-and-files/
+        ├── Screenshot_2026-12-07_13_05_39.png
+        ├── Screenshot_2026-12-07_13_05_40.png
+        ├── Screenshot_2026-12-11_12-16-48.png
+        ├── Screenshot_2026-12-11_12-17-41.png
+        ├── Screenshot_2026-12-11_12-18-39.png
+        ├── Screenshot_2026-12-11_12-21-43.png
+        ├── Screenshot_2026-12-11_12-24-42.png
+        └── Screenshot_2026-12-11_12-27-03.png
