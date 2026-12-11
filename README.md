@@ -1,4 +1,4 @@
-# Investigasi Forensik Digital & Respons Insiden (DFIR) — Kasus `RedBoot`
+Investigasi Forensik Digital, Respons Insiden (DFIR) & Reverse Engineering — Malaware RedBoot
 
 Dokumentasi investigasi forensik digital, respons insiden (DFIR), dan analisis *reverse engineering* statis pada kasus `RedBoot` (`PC_Korban`, *case* `Investigasi_RedBoot`) menggunakan Guymager 0.8.13, Autopsy Forensic Browser 2.24, dan Ghidra 11.0.3 di lingkungan Kali Linux.
 
