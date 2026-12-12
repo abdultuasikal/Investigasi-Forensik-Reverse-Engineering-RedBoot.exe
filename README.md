@@ -1,12 +1,12 @@
-# Investigasi Forensik Digital & Respons Insiden (DFIR) — Malware RedBoot
+# Investigasi Forensik Digital, Respons Insiden (DFIR) & Reverse Engineering — Kasus RedBoot
 
 Dokumentasi investigasi forensik digital, respons insiden (DFIR), dan analisis reverse engineering statis pada kasus RedBoot (PC_Korban, case Investigasi_RedBoot) menggunakan Guymager 0.8.13, Autopsy Forensic Browser 2.24, dan Ghidra 11.0.3 di lingkungan Kali Linux.
 
-## 1. Ringkasan Investigasi & Respons Insiden
+## 1. Ringkasan Investigasi, DFIR & Reverse Engineering
 
-Investigasi ini mencakup akuisisi citra disk berformat EnCase 6 (.Exx), verifikasi integritas bukti digital, analisis tabel partisi dan volume sistem berkas secara read-only, pemetaan artefak serangan pada host korban, serta bedah struktur dan rutin unpacker biner RedBoot.exe.
+Investigasi ini mencakup akuisisi citra disk berformat EnCase 6 (.Exx), verifikasi integritas bukti digital, analisis tabel partisi dan volume sistem berkas secara read-only, pemetaan artefak serangan pada host korban, serta analisis reverse engineering statis biner RedBoot.exe.
 
-Pada sistem korban teridentifikasi berkas pengguna dan shortcut yang terdampak ekstensi .locked pada partisi NTFS D:/ (termasuk direktori D:/Users/Cybersecurity/Documents/). Pada sisi biner, RedBoot.exe (2,678,784 bytes, x86:LE:32:default) teridentifikasi sebagai Portable Executable (PE) 32-bit yang terbungkus packer UPX dengan rutin unpacker di entry (005b2ae0) yang menjalankan penyalinan dan dekompresi memori, perubahan proteksi memori via VirtualProtect, serta pemuatan pustaka dinamis via LoadLibraryA.
+Pada sistem korban teridentifikasi berkas pengguna dan shortcut yang terdampak ekstensi .locked pada partisi NTFS D:/ (termasuk direktori D:/Users/Cybersecurity/Documents/). Pada analisis reverse engineering di Ghidra 11.0.3, RedBoot.exe (2,678,784 bytes, x86:LE:32:default) teridentifikasi sebagai Portable Executable (PE) 32-bit yang terbungkus packer UPX dengan rutin unpacker di entry (005b2ae0) yang menjalankan penyalinan dan dekompresi memori, perubahan proteksi memori via VirtualProtect, serta pemuatan pustaka dinamis via LoadLibraryA.
 
 ## 2. Akuisisi Disk EnCase 6 & Verifikasi Integritas (Guymager)
 
@@ -42,7 +42,7 @@ Pada sistem korban teridentifikasi berkas pengguna dan shortcut yang terdampak e
   - screenshots/autopsy/Screenshot_2026-12-07_13_05_37.png
   - screenshots/autopsy/Screenshot_2026-12-07_13_05_38.png
 
-## 4. Analisis Reverse Engineering Statis (RedBoot.exe di Ghidra 11.0.3)
+## 4. Reverse Engineering Statis Biner RedBoot.exe (Ghidra 11.0.3)
 
 - **Metadata & Berkas Terkait:** Sampel /home/kali/Downloads/RedBoot.exe (2,678,784 bytes, 6 Memory Blocks pada 00400000–0068dfff, x86:LE:32:default (3.0), Little Endian, Relocatable true, SectionAlignment 4096, Compiler visualstudio:unknown, FileVersion 1.0.0.0, ProductVersion 3.3.14.2, MD5 e0340f456f76993fc047bc715dfdae6a, SHA-256 1001a8c7f33185217e6elbdbb8dba9780d475da944684fb4bf1fc04809525887), serta penyalinan main.exe (1.2M) dan main_unpacked.exe (1.7M) ke ~/Downloads/.
 - **Seksi & DOS Header:** Memuat Headers, seksi UPX0, UPX1, .rsrc, serta blok tdb (dengan peringatan conflicting data sekitar 0068d2be dst. saat pemuatan); pada IMAGE_DOS_HEADER_00400000 (00400000–00400fff) terdapat magic MZ (4d 5a), e_lfanew 110h (0x110), dan XREF[4] dari 00400144 serta rutin entry (005b2c86, 005b2c96, 005b2cab).
